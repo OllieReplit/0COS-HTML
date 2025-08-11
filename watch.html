@@ -1,0 +1,77 @@
+<!-- watch.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Watch Video - 0COS Studios</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    main.watch-page {
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 0 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    video#videoPlayer {
+      width: 100%;
+      max-height: 60vh;
+      border-radius: 8px;
+      background: black;
+      outline: none;
+    }
+    h2 {
+      margin: 15px 0 6px;
+      font-weight: 700;
+      text-align: center;
+      color: #eee;
+    }
+    p {
+      color: #aaa;
+      margin-top: 0;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>0COS Studios</h1>
+  </header>
+  <main class="watch-page">
+    <video id="videoPlayer" controls playsinline>
+      <source id="videoSource" type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+    <h2 id="videoTitle"></h2>
+    <p id="videoMeta"></p>
+  </main>
+
+  <script src="videos.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    let currentId = Number(params.get("id"));
+    if (!Number.isInteger(currentId) || currentId < 0 || currentId >= videos.length) {
+      currentId = 0;
+    }
+
+    const videoPlayer = document.getElementById("videoPlayer");
+    const videoSource = document.getElementById("videoSource");
+    const titleEl = document.getElementById("videoTitle");
+    const metaEl = document.getElementById("videoMeta");
+
+    function loadVideo(id) {
+      const vid = videos[id];
+      videoSource.src = vid.source;
+      videoPlayer.load();
+      titleEl.textContent = vid.title;
+      metaEl.textContent = `${vid.channel} • ${vid.views} views • ${vid.date}`;
+    }
+
+    loadVideo(currentId);
+  </script>
+</body>
+</html>
+
